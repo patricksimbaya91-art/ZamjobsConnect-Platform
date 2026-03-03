@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZamJobsConnect - Find Your Dream Job in Zambia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#E0F2FE',
+                            DEFAULT: '#0EA5E9',
+                            dark: '#0369A1'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-section {
+            background-image: url('https://images.unsplash.com/photo-1521791055366-0d553872125f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+        .hero-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.2);
+        }
+        .auth-form {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .nav-link:hover {
+            color: #0EA5E9;
+        }
+        .nav-link.active {
+            color: #0EA5E9;
+            border-bottom: 2px solid #0EA5E9;
+        }
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3">
+            <div class="navbar-container">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-briefcase text-primary text-2xl"></i>
+                    <span class="text-xl font-bold text-gray-800">ZamJobs<span class="text-primary">Connect</span></span>
+                </div>
+                <div class="nav-links hidden md:flex">
+                    <a href="#" class="nav-link active text-gray-700 font-medium">Home</a>
+                    <a href="#" class="nav-link text-gray-700 font-medium">Jobs</a>
+                    <a href="#" class="nav-link text-gray-700 font-medium">Companies</a>
+                    <a href="#" class="nav-link text-gray-700 font-medium">Career Tips</a>
+                    <a href="#" class="nav-link text-gray-700 font-medium">About</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="openAuthModal('login')" class="px-4 py-2 text-primary font-medium rounded hover:bg-primary hover:text-white transition">Login</button>
+                    <button onclick="openAuthModal('register')" class="px-4 py-2 bg-primary text-white font-medium rounded hover:bg-primary-dark transition">Register</button>
+                    <button class="md:hidden text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section py-16">
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 text-white">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Find Your <span class="text-primary">Dream Job</span> in Zambia</h1>
+                    <p class="text-lg mb-6">Connecting talented professionals with top employers across Zambia. Browse thousands of job listings and take the next step in your career.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary-dark transition">Browse Jobs</button>
+                        <button class="px-6 py-3 border border-white text-white font-medium rounded-lg hover:bg-white hover:text-primary transition">Post a Job</button>
+                    </div>
+                </div>
+                <div class="md:w-1/2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Search Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="bg-primary-light p-6 rounded-xl shadow-sm">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Search Jobs</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2">Job Title</label>
+                        <input type="text" placeholder="e.g. Accountant" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Location</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="">All Zambia</option>
+                            <option value="lusaka">Lusaka</option>
+                            <option value="ndola">Ndola</option>
+                            <option value="kitwe">Kitwe</option>
+                            <option value="kabwe">Kabwe</option>
+                            <option value="livingstone">Livingstone</option>
+                            <option value="chipata">Chipata</option>
+                            <option value="solwezi">Solwezi</option>
+                            <option value="mongu">Mongu</option>
+                            <option value="kasama">Kasama</option>
+                            <option value="choma">Choma</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Job Type</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="">Any Type</option>
+                            <option value="full-time">Full-time</option>
+                            <option value="part-time">Part-time</option>
+                            <option value="contract">Contract</option>
+                            <option value="internship">Internship</option>
+                            <option value="remote">Remote</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button class="w-full px-6 py-2 bg-primary text-white font-medium rounded hover:bg-primary-dark transition">Search Jobs</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Jobs Section -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">Featured Jobs</h2>
+                <a href="#" class="text-primary font-medium hover:underline">View All Jobs</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Job Card 1 -->
+                <div class="job-card bg-white p-6 rounded-lg shadow-md transition duration-300">
+                    <div class="flex items-start mb-4">
+                        <img src="https://via.placeholder.com/60" alt="Company Logo" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Senior Accountant</h3>
+                            <p class="text-gray-600">Zambia Breweries PLC</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">Full-time</span>
+                        <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">Lusaka</span>
+                        <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">Finance</span>
+                    </div>
+                    <p class="text-gray-600 mb-4 line-clamp-2">We are looking for an experienced Senior Accountant to oversee general accounting operations by controlling and verifying our financial transactions...</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-gray-800">ZMW 15,000 - 20,000</span>
+                        <button class="px-4 py-2 bg-primary text-white text-sm rounded hover:bg-primary-dark transition">Apply Now</button>
+                    </div>
+                </div>
+                
+                <!-- Job Card 2 -->
+                <div class="job-card bg-white p-6 rounded-lg shadow-md transition duration-300">
+                    <div class="flex items-start mb-4">
+                        <img src="https://via.placeholder.com/60" alt="Company Logo" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Marketing Manager</h3>
+                            <p class="text-gray-600">MTN Zambia</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">Full-time</span>
+                        <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">Ndola</span>
+                        <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">Marketing</span>
+                    </div>
+                    <p class="text-gray-600 mb-4 line-clamp-2">We're seeking a creative Marketing Manager to develop and implement marketing strategies that align with our business objectives and drive customer engagement...</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-gray-800">ZMW 18,000 - 25,000</span>
+                        <button class="px-4 py-2 bg-primary text-white text-sm rounded hover:bg-primary-dark transition">Apply Now</button>
+                    </div>
+                </div>
+                
+                <!-- Job Card 3 -->
+                <div class="job-card bg-white p-6 rounded-lg shadow-md transition duration-300">
+                    <div class="flex items-start mb-4">
+                        <img src="https://via.placeholder.com/60" alt="Company Logo" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Software Developer</h3>
+                            <p class="text-gray-600">Zamtel</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">Full-time</span>
+                        <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">Kitwe</span>
+                        <span class="px-3 py-1 bg-primary-light text-primary text-sm rounded-full">IT</span>
+                    </div>
+                    <p class="text-gray-600 mb-4 line-clamp-2">Join our IT team as a Software Developer to design, develop and implement software solutions that meet business requirements and improve operational efficiency...</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-gray-800">ZMW 12,000 - 18,000</span>
+                        <button class="px-4 py-2 bg-primary text-white text-sm rounded hover:bg-primary-dark transition">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">How ZamJobsConnect Works</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-primary-light w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-plus text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">1. Create Your Profile</h3>
+                    <p class="text-gray-600">Register as a job seeker or employer and complete your profile to get started.</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-primary-light w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-search text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">2. Search or Post Jobs</h3>
+                    <p class="text-gray-600">Find relevant job opportunities or post vacancies if you're an employer.</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-primary-light w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-handshake text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">3. Connect & Succeed</h3>
+                    <p class="text-gray-600">Apply for jobs or find the perfect candidate and take the next step in your career.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Companies Section -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Top Companies Hiring</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm flex items-center justify-center">
+                    <img src="https://via.placeholder.com/120x60" alt="Company Logo" class="h-10">
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm flex items-center justify-center">
+                    <img src="https://via.placeholder.com/120x60" alt="Company Logo" class="h-10">
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm flex items-center justify-center">
+                    <img src="https://via.placeholder.com/120x60" alt="Company Logo" class="h-10">
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm flex items-center justify-center">
+                    <img src="https://via.placeholder.com/120x60" alt="Company Logo" class="h-10">
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm flex items-center justify-center">
+                    <img src="https://via.placeholder.com/120x60" alt="Company Logo" class="h-10">
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm flex items-center justify-center">
+                    <img src="https://via.placeholder.com/120x60" alt="Company Logo" class="h-10">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Find Your Next Opportunity?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Join thousands of professionals who found their dream jobs through ZamJobsConnect</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="px-8 py-3 bg-white text-primary font-medium rounded-lg hover:bg-gray-100 transition">Browse Jobs</button>
+                <button class="px-8 py-3 border border-white text-white font-medium rounded-lg hover:bg-white hover:text-primary transition">Post a Job</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-briefcase text-primary text-2xl"></i>
+                        <span class="text-xl font-bold">ZamJobs<span class="text-primary">Connect</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Connecting talent with opportunity across Zambia.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">For Job Seekers</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Browse Jobs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Create Profile</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Job Alerts</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Career Advice</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">For Employers</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Post a Job</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Browse Candidates</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Pricing Plans</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Recruitment Solutions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">123 Business Park, Lusaka, Zambia</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            <a href="mailto:zamjobconnect@gmail.com" class="text-gray-400 hover:text-white">zamjobconnect@gmail.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-primary mr-3"></i>
+                            <a href="tel:+212632494359" class="text-gray-400 hover:text-white">+212 632 494 359</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2023 ZamJobsConnect. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white">FAQ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="auth-form bg-white rounded-lg w-full max-w-md overflow-hidden">
+            <div class="flex border-b">
+                <button id="loginTab" class="flex-1 py-4 font-medium text-center border-b-2 border-primary text-primary">Login</button>
+                <button id="registerTab" class="flex-1 py-4 font-medium text-center text-gray-500">Register</button>
+                <button onclick="closeAuthModal()" class="px-4 text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-6">Welcome Back</h3>
+                <form>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Email</label>
+                        <input type="email" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 mb-2">Password</label>
+                        <input type="password" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <button type="submit" class="w-full py-2 bg-primary text-white font-medium rounded hover:bg-primary-dark transition mb-4">Login</button>
+                    <div class="text-center">
+                        <a href="#" class="text-primary text-sm hover:underline">Forgot password?</a>
+                    </div>
+                </form>
+                <div class="mt-6 pt-6 border-t border-gray-200 text-center">
+                    <p class="text-gray-600 mb-2">Or login with</p>
+                    <div class="flex justify-center space-x-4">
+                        <button class="p-2 border border-gray-300 rounded-full text-gray-600 hover:bg-gray-100">
+                            <i class="fab fa-google"></i>
+                        </button>
+                        <button class="p-2 border border-gray-300 rounded-full text-gray-600 hover:bg-gray-100">
+                            <i class="fab fa-linkedin-in"></i>
+                        </button>
+                        <button class="p-2 border border-gray-300 rounded-full text-gray-600 hover:bg-gray-100">
+                            <i class="fab fa-facebook-f"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Register Form -->
+            <div id="registerForm" class="p-6 hidden">
+                <h3 class="text-xl font-bold text-gray-800 mb-6">Create Your Account</h3>
+                <form>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Full Name</label>
+                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Email</label>
+                        <input type="email" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Password</label>
+                        <input type="password" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 mb-2">Account Type</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="job-seeker">Job Seeker</option>
+                            <option value="employer">Employer</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full py-2 bg-primary text-white font-medium rounded hover:bg-primary-dark transition mb-4">Register</button>
+                    <div class="text-center text-sm text-gray-600">
+                        By registering, you agree to our <a href="#" class="text-primary hover:underline">Terms</a> and <a href="#" class="text-primary hover:underline">Privacy Policy</a>
+                    </div>
+                </form>
+                <div class="mt-6 pt-6 border-t border-gray-200 text-center">
+                    <p class="text-gray-600">Already have an account? <button onclick="switchToLogin()" class="text-primary hover:underline">Login</button></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auth Modal Functions
+        function openAuthModal(formType) {
+            document.getElementById('authModal').classList.remove('hidden');
+            if (formType === 'login') {
+                switchToLogin();
+            } else {
+                switchToRegister();
+            }
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+        }
+
+        function switchToLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('loginTab').classList.add('border-primary', 'text-primary');
+            document.getElementById('loginTab').classList.remove('text-gray-500');
+            document.getElementById('registerTab').classList.remove('border-primary', 'text-primary');
+            document.getElementById('registerTab').classList.add('text-gray-500');
+        }
+
+        function switchToRegister() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+            document.getElementById('registerTab').classList.add('border-primary', 'text-primary');
+            document.getElementById('registerTab').classList.remove('text-gray-500');
+            document.getElementById('loginTab').classList.remove('border-primary', 'text-primary');
+            document.getElementById('loginTab').classList.add('text-gray-500');
+        }
+
+        // Tab switching
+        document.getElementById('loginTab').addEventListener('click', switchToLogin);
+        document.getElementById('registerTab').addEventListener('click', switchToRegister);
+
+        // Close modal when clicking outside
+        document.getElementById('authModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAuthModal();
+            }
+        });
+
+        // Mobile menu toggle (placeholder - would need more implementation)
+        document.querySelector('.md\\:hidden').addEventListener('click', function() {
+            alert('Mobile menu would open here in a full implementation');
+        });
+    </script>
+</body>
+</html>
